@@ -176,7 +176,7 @@ const musicaFondo = document.getElementById('musicaFondo');
 const musicToggle = document.getElementById('musicToggle');
 
 // Intentar reproducir automáticamente
-musicaFondo.volume = 0.35;
+musicaFondo.volume = 0.15;
 musicaFondo.play().then(() => {
     musicToggle.textContent = '♫';
     musicToggle.setAttribute('aria-label', 'Silenciar música');
