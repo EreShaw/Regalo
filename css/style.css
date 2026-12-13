@@ -266,6 +266,22 @@ h2 {
     height: 230px;
 }
 
+.gallery-message {
+    grid-column: 1 / -1;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: center;
+    background: linear-gradient(135deg, #57213f, #8e3768);
+    border: 2px solid #bd648f;
+    border-radius: 18px;
+    color: white;
+    font-size: 17px;
+    line-height: 1.7;
+}
 
 /* Saludo de Harry */
 
