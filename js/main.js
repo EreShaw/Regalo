@@ -171,48 +171,65 @@ rain(25);
 
 
 
+
 /* Música de fondo */
 const musicaFondo = document.getElementById('musicaFondo');
 const musicToggle = document.getElementById('musicToggle');
 
-// Intentar reproducir automáticamente
+// Volumen inicial: 15%
 musicaFondo.volume = 0.15;
-musicaFondo.play().then(() => {
-    musicToggle.textContent = '♫';
-    musicToggle.setAttribute('aria-label', 'Silenciar música');
-}).catch(() => {
-    // Si el navegador bloquea el autoplay, presionar el boton
-    musicToggle.textContent = '▶';
-    musicToggle.setAttribute('aria-label', 'Reproducir música');
-});
 
-// Controlar música desde el botón flotante
-musicToggle.addEventListener('click', async () => {
-
+// Actualizar apariencia del botón
+function actualizarBotonMusica() {
     if (musicaFondo.paused) {
+        musicToggle.textContent = '▶';
+        musicToggle.setAttribute('aria-label', 'Reproducir música');
+    } else if (musicaFondo.muted) {
+        musicToggle.textContent = '🔇';
+        musicToggle.setAttribute('aria-label', 'Activar música');
+    } else {
+        musicToggle.textContent = '♫';
+        musicToggle.setAttribute('aria-label', 'Silenciar música');
+    }
+}
 
+// Intentar reproducción automática
+musicaFondo.play()
+    .then(() => {
+        actualizarBotonMusica();
+    })
+    .catch(() => {
+        actualizarBotonMusica();
+    });
+
+// Si el navegador bloquea el autoplay,
+// intentar reproducir en la primera interacción
+function iniciarMusica() {
+    if (musicaFondo.paused) {
+        musicaFondo.play()
+            .then(actualizarBotonMusica)
+            .catch(() => {});
+    }
+
+    document.removeEventListener('click', iniciarMusica);
+    document.removeEventListener('touchstart', iniciarMusica);
+}
+
+document.addEventListener('click', iniciarMusica);
+document.addEventListener('touchstart', iniciarMusica);
+
+// Botón flotante: reproducir / silenciar
+musicToggle.addEventListener('click', async () => {
+    if (musicaFondo.paused) {
         try {
             await musicaFondo.play();
             musicaFondo.muted = false;
-            musicToggle.textContent = '♫';
-            musicToggle.setAttribute('aria-label', 'Silenciar música');
-
         } catch (error) {
             console.log('No se pudo reproducir la música:', error);
         }
-
-    } else if (musicaFondo.muted) {
-
-        musicaFondo.muted = false;
-        musicToggle.textContent = '♫';
-        musicToggle.setAttribute('aria-label', 'Silenciar música');
-
     } else {
-
-        musicaFondo.muted = true;
-        musicToggle.textContent = '🔇';
-        musicToggle.setAttribute('aria-label', 'Activar música');
-
+        musicaFondo.muted = !musicaFondo.muted;
     }
 
+    actualizarBotonMusica();
 });
