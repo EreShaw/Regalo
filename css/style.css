@@ -307,6 +307,37 @@ footer {
     animation: fall linear forwards;
 }
 
+/* Botón flotante de música */
+
+.music-toggle {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    right: 20px;
+    z-index: 1000;
+
+    width: 55px;
+    height: 55px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: var(--pink);
+    color: white;
+
+    font-size: 1.5rem;
+    box-shadow: 0 5px 15px var(--shadow);
+
+    cursor: pointer;
+}
+
+.music-toggle:active {
+    transform: scale(.92);
+}
+
+
 /* Animaciones (gracias rusitos y Claude JSAJSAJASJSA) */
 
 @keyframes bob {
