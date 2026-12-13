@@ -168,3 +168,51 @@ saludoHarry.onended = function () {
 updateCounter();
 setInterval(updateCounter, 60000);
 rain(25);
+
+
+
+/* Música de fondo */
+const musicaFondo = document.getElementById('musicaFondo');
+const musicToggle = document.getElementById('musicToggle');
+
+// Intentar reproducir automáticamente
+musicaFondo.volume = 0.35;
+musicaFondo.play().then(() => {
+    musicToggle.textContent = '♫';
+    musicToggle.setAttribute('aria-label', 'Silenciar música');
+}).catch(() => {
+    // Si el navegador bloquea el autoplay, presionar el boton
+    musicToggle.textContent = '▶';
+    musicToggle.setAttribute('aria-label', 'Reproducir música');
+});
+
+// Controlar música desde el botón flotante
+musicToggle.addEventListener('click', async () => {
+
+    if (musicaFondo.paused) {
+
+        try {
+            await musicaFondo.play();
+            musicaFondo.muted = false;
+            musicToggle.textContent = '♫';
+            musicToggle.setAttribute('aria-label', 'Silenciar música');
+
+        } catch (error) {
+            console.log('No se pudo reproducir la música:', error);
+        }
+
+    } else if (musicaFondo.muted) {
+
+        musicaFondo.muted = false;
+        musicToggle.textContent = '♫';
+        musicToggle.setAttribute('aria-label', 'Silenciar música');
+
+    } else {
+
+        musicaFondo.muted = true;
+        musicToggle.textContent = '🔇';
+        musicToggle.setAttribute('aria-label', 'Activar música');
+
+    }
+
+});
